@@ -1,0 +1,18 @@
+# Python video engine - CPU-only, no GPU / no large AI video models.
+fastapi==0.115.12
+uvicorn==0.34.3
+pydantic==2.11.5
+python-dotenv==1.1.0
+numpy==2.2.6
+opencv-python-headless==4.11.0.86
+pillow==11.2.1
+# Whisper speech-to-text via CTranslate2 (fast int8 CPU inference, no PyTorch)
+faster-whisper==1.1.1
+# faster-whisper imports `requests`; newer huggingface-hub no longer pulls it in
+requests==2.32.4
+# Fallback FFmpeg binary if FFmpeg is not on PATH
+imageio-ffmpeg==0.6.0
+
+# tests
+pytest==8.3.5
+httpx==0.28.1

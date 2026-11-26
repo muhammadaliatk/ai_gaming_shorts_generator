@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Builds
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Runtime storage (keep folder skeleton only)
+storage/**/*
+!storage/*/
+!storage/*/.gitkeep
+
+# Model caches
+video-engine/models/
+
+# Logs / OS
+*.log
+logs/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --font-display: 'Chakra Petch', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-base: #07080d;
+  --color-panel: #0e1119;
+  --color-panel-2: #141826;
+  --color-line: #232a3d;
+  --color-muted: #8a93ad;
+  --color-text: #e8ebf5;
+  --color-neon: #a855f7;
+  --color-neon-2: #22d3ee;
+  --color-ok: #34d399;
+  --color-warn: #fbbf24;
+  --color-bad: #f87171;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  body {
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgb(168 85 247 / 0.14), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgb(34 211 238 / 0.1), transparent 60%),
+      var(--color-base);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: rgb(168 85 247 / 0.4);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-neon-2);
+    outline-offset: 2px;
+  }
+}
+
+@utility card {
+  @apply rounded-2xl border border-line bg-panel/80 backdrop-blur-sm;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
+    disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-gradient-to-r from-neon to-neon-2 text-white shadow-[0_0_24px_-6px_rgb(168_85_247/0.7)]
+    hover:brightness-110;
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-panel-2 text-text hover:border-neon/60;
+}
+@utility btn-danger {
+  @apply btn border border-bad/40 bg-bad/10 text-bad hover:bg-bad/20;
+}
+@utility input {
+  @apply w-full rounded-xl border border-line bg-panel-2 px-3.5 py-2.5 text-sm text-text placeholder:text-muted/70
+    focus:border-neon/70 focus:outline-none;
+}
+@utility label {
+  @apply mb-1.5 block text-xs font-semibold tracking-wider text-muted uppercase;
+}
+@utility heading {
+  @apply font-display font-bold tracking-wide;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+.progress-shimmer {
+  background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.25), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress-shimmer {
+    animation: none;
+  }
+}
